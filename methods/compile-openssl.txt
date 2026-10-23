@@ -1,0 +1,15 @@
+问：为什么要手动编译 openssl ？
+答：这你就要问问我们的 fedora 为什么编译的时候要裁剪国密系列的算法了，
+    被裁剪了总觉得是不完整的，而且我本人做一些这方面的开发需求。
+
+1. 下载最新的openssl源码，我这里编译的是 openssl 4.1.0
+    wget https://github.com/openssl/openssl/releases/download/openssl-4.1.0/openssl-4.1.0.tar.gz
+
+2. 准备路径，我希望我自己的编译的头文件和库不污染系统的环境
+    mkdir -p ~/.env/usr
+
+3. 编译安装
+    tar -xzf ./openssl-4.1.0.tar.gz
+    cd openssl-4.1.0
+    ./Configure --prefix=/home/alice/.env/usr '-Wl,-rpath,$(LIBRPATH)'
+    make -j$(nproc) install
