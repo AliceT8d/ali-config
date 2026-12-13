@@ -1,2 +1,2 @@
-# myfedora
-这里存放一些关于我的 Fedora Linux 的配置。
+# ali-config
+这里存放一些关于我的电脑上的配置。以备将来不时之需。
