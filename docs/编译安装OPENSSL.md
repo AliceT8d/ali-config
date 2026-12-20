@@ -10,11 +10,11 @@
 
 - 准备路径，我希望我自己的编译的头文件和库不污染系统环境
   ```bash
-  mkdir -p ~/.env/usr
+  mkdir -p ~/.dev/usr
   ```
 
 - 编译安装，注意提前安装相关的依赖
   ```bash
   tar -xf ./openssl-4.1.1.tar.gz && cd openssl-4.1.1
-  ./Configure --prefix=$HOME/.env/usr '-Wl,-rpath,$(LIBRPATH)' && make -j$(nproc) install
+  ./Configure --prefix=$HOME/.dev/usr '-Wl,-rpath,$(LIBRPATH)' && make -j$(nproc) install
   ```
